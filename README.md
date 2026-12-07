@@ -1,3 +1,58 @@
+<div align="center">
+
+# SHL Management System
+
+**Social House Learning — CRM + HRM**
+
+</div>
+
+This repository is the source-code handover project for the SHL CRM + HRM
+foundation. CRM and HRM are intended to run as separate modules on **one Frappe
+site**, with a shared login and server-enforced role permissions.
+
+## What is in this repository
+
+- The Frappe CRM app source (repository root), based on the official
+  [Frappe CRM](https://github.com/frappe/crm) project.
+- The `shl/` Frappe app for SHL role profiles, integration hooks, and branding.
+- Setup scripts and the [SHL documentation](docs/SHL_SETUP.md), including
+  architecture, roles, and intern handover notes.
+- A reproducible setup that fetches official ERPNext and HRMS v16 apps into a
+  Frappe bench. Their source is **not copied into this repository**; Frappe
+  installs them as separate apps on the same site.
+
+## Start here
+
+1. Read [SHL architecture](docs/SHL_ARCHITECTURE.md) and
+   [role model](docs/SHL_ROLES.md).
+2. Follow [SHL setup](docs/SHL_SETUP.md) to prepare a local development bench.
+   The Windows Dev Container path uses Docker Desktop; a Linux/WSL2 bench is
+   also supported.
+3. Review [intern handover and remaining work](docs/SHL_HANDOVER.md).
+
+## Current status — development foundation, not production-ready
+
+The SHL branding and initial role/integration scaffolding are in the code, but
+the CRM + HRMS stack has **not yet been installed and tested on a Frappe site**.
+The role matrix, direct API access, record-level privacy, workflows, and
+dashboard behavior still require integration tests with separate users for
+every role. Do not use production or confidential employee/customer data until
+those checks are complete.
+
+This repository can be cloned and handed to interns as a development starting
+point; use the handover checklist before calling it a completed system.
+
+## Licensing and upstream attribution
+
+Frappe CRM license and copyright notices are retained in this repository.
+Frappe CRM is licensed under AGPL-3.0. HRMS and ERPNext are separate upstream
+apps and retain their own licenses and notices when installed. See the upstream
+projects for their corresponding license terms.
+
+---
+
+The upstream Frappe CRM project documentation follows.
+
 <div align="center" markdown="1">
 
 <a href="https://frappe.io/products/crm">
