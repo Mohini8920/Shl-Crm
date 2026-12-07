@@ -7,56 +7,56 @@ if [ ! -e "$HOME/.my.cnf" ]; then
     printf '[client]\nskip-ssl\n' > "$HOME/.my.cnf"
 fi
 
-if [ -d "/home/frappe/frappe-bench/apps/frappe" ]; then
-    echo "Bench already exists, skipping init"
-    cd frappe-bench
-    # A failed new-site can leave the bench directory with an empty database.
-    # Do not start it or recreate its database automatically on a restart.
-    if ! installed_apps=$(bench --site crm.localhost list-apps) ||
-        ! grep -Eq '^crm([[:space:]]|$)' <<< "$installed_apps" ||
-        ! grep -Eq '^hrms([[:space:]]|$)' <<< "$installed_apps" ||
-        ! grep -Eq '^shl([[:space:]]|$)' <<< "$installed_apps"; then
-        echo "SHL site is not ready. Check the database connection and earlier setup logs before restarting." >&2
-        exit 1
-    fi
-    exec bench start
-else
+if [ ! -d "/home/frappe/frappe-bench/apps/frappe" ]; then
     echo "Creating new bench..."
+    bench init --skip-redis-config-generation frappe-bench --frappe-branch version-16
 fi
-
-bench init --skip-redis-config-generation frappe-bench --version version-16
 
 cd frappe-bench
 
-# Use containers instead of localhost
 bench set-mariadb-host mariadb
 bench set-redis-cache-host redis://redis:6379
 bench set-redis-queue-host redis://redis:6379
 bench set-redis-socketio-host redis://redis:6379
 
-# Remove redis, watch from Procfile
-sed -i '/redis/d' ./Procfile
-sed -i '/watch/d' ./Procfile
+if [ ! -d apps/erpnext ]; then
+    bench get-app --branch version-16 erpnext https://github.com/frappe/erpnext.git
+fi
+if [ ! -d apps/hrms ]; then
+    bench get-app --branch version-16 hrms https://github.com/frappe/hrms.git
+fi
+if [ ! -e apps/crm ]; then
+    bench get-app --soft-link /workspace/crm
+fi
+if [ ! -e apps/shl ]; then
+    bench get-app --soft-link /workspace/crm/shl
+fi
 
-bench get-app --branch version-16 erpnext https://github.com/frappe/erpnext.git
-bench get-app --branch version-16 hrms https://github.com/frappe/hrms.git
-bench get-app /workspace
-bench get-app /workspace/shl
+if [ ! -f "sites/shl.localhost/site_config.json" ]; then
+    bench new-site shl.localhost \
+        --mariadb-root-password "$DB_ROOT_PASSWORD" \
+        --admin-password "$ADMIN_PASSWORD" \
+        --no-mariadb-socket
+fi
 
-bench new-site crm.localhost \
-    --force \
-    --mariadb-root-password "$DB_ROOT_PASSWORD" \
-    --admin-password "$ADMIN_PASSWORD" \
-    --no-mariadb-socket
+installed_apps=$(bench --site shl.localhost list-apps)
+for app in erpnext hrms crm shl; do
+    if ! grep -Eq "^${app}([[:space:]]|$)" <<< "$installed_apps"; then
+        bench --site shl.localhost install-app "$app"
+    fi
+done
 
-bench --site crm.localhost install-app erpnext
-bench --site crm.localhost install-app hrms
-bench --site crm.localhost install-app crm
-bench --site crm.localhost install-app shl
-bench --site crm.localhost set-config developer_mode 1
-bench --site crm.localhost set-config mute_emails 1
-bench --site crm.localhost set-config server_script_enabled 1
-bench --site crm.localhost clear-cache
-bench use crm.localhost
+bench --site shl.localhost set-config developer_mode 1
+bench --site shl.localhost set-config mute_emails 1
+bench --site shl.localhost set-config server_script_enabled 1
+bench --site shl.localhost clear-cache
+bench --site shl.localhost migrate
+if [ ! -f sites/.shl-assets-built ]; then
+    bench build --app crm
+    bench build --app hrms
+    bench build --app shl
+    touch sites/.shl-assets-built
+fi
+bench use shl.localhost
 
 exec bench start

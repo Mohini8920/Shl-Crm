@@ -18,6 +18,45 @@ The `crm` and `hrms` apps remain separate upstream applications. The `shl` app i
 - Environment variables `DB_ROOT_PASSWORD` and `ADMIN_PASSWORD`
 - Restorable staging database and files backup
 
+## Docker Compose (Windows, macOS, or Linux)
+
+Docker Desktop is required on Windows and macOS. On Windows, Docker Desktop may
+use its WSL2 backend; WSL2 is a Docker Desktop prerequisite, not a Frappe
+application dependency. Linux can run Docker Engine directly.
+
+1. Copy the example environment file and set strong local-only passwords:
+
+   ```powershell
+   Copy-Item .env.example .env
+   code .env
+   ```
+
+2. From the repository root, start the stack:
+
+   ```powershell
+   docker compose --env-file .env -f docker/docker-compose.yml up -d
+   docker compose --env-file .env -f docker/docker-compose.yml logs -f frappe
+   ```
+
+   The initial build downloads the version-16 apps, installs them on one
+   `shl.localhost` site, and builds CRM/HRMS assets. This can take a while.
+
+3. Open `http://localhost:8000/crm`. Login with `Administrator` and the
+   `ADMIN_PASSWORD` from `.env`.
+
+4. Stop the app with:
+
+   ```powershell
+   docker compose --env-file .env -f docker/docker-compose.yml down
+   ```
+
+   The named database and bench volumes are retained. To permanently remove
+   local database/site data, use `down --volumes` only after taking a backup.
+
+If Frappe must expose the site by hostname, add `127.0.0.1 shl.localhost` to
+the Windows hosts file using an administrator terminal. `localhost:8000` also
+works as the bench's default site is set to `shl.localhost`.
+
 ## Windows with VS Code Dev Containers
 
 1. Install Docker Desktop and enable its WSL2 engine.
