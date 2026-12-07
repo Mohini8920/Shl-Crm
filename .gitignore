@@ -19,6 +19,7 @@ playwright-report
 package-lock.json
 
 .vscode
+.devcontainer/.env
 .github/instructions
 .github/skills
 .github/copilot-instructions.md

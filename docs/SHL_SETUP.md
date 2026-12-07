@@ -18,6 +18,30 @@ The `crm` and `hrms` apps remain separate upstream applications. The `shl` app i
 - Environment variables `DB_ROOT_PASSWORD` and `ADMIN_PASSWORD`
 - Restorable staging database and files backup
 
+## Windows with VS Code Dev Containers
+
+1. Install Docker Desktop and enable its WSL2 engine.
+2. In PowerShell, copy the example and edit the local credentials:
+
+   ```powershell
+   Copy-Item .devcontainer/.env.example .devcontainer/.env
+   code .devcontainer/.env
+   ```
+
+   Set unique local passwords. Do not commit `.env`.
+3. Open the repository folder in VS Code and run **Dev Containers: Reopen in Container**.
+4. Wait for the first setup to finish. It downloads the version-16 apps, installs them on `shl.localhost`, and runs migrations.
+5. In the Dev Container terminal:
+
+   ```bash
+   cd /workspace/frappe-bench
+   bench start
+   ```
+
+6. Open `http://shl.localhost:8000/crm`. Sign in as `Administrator` with the `ADMIN_PASSWORD` set in `.devcontainer/.env`.
+
+The first setup can take several minutes. Later, reopen the container and run `bench start` from `/workspace/frappe-bench`.
+
 ## Setup
 
 From the repository:

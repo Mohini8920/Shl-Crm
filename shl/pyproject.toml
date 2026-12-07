@@ -12,5 +12,5 @@ build-backend = "flit_core.buildapi"
 [tool.bench.frappe-dependencies]
 frappe = ">=16.60.0,<17.0.0"
 erpnext = ">=16.50.0,<17.0.0"
-crm = ">=2.0.0"
+crm = ">=2.0.0-dev"
 hrms = ">=16.0.0,<17.0.0"
