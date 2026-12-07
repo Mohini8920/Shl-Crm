@@ -31,6 +31,7 @@ def after_app_install(app_name: str) -> None:
 
 
 def after_install(force=False):
+	apply_shl_branding()
 	add_default_lead_statuses()
 	add_default_deal_statuses()
 	add_default_communication_statuses()
@@ -56,6 +57,16 @@ def after_install(force=False):
 	seed_default_rules_and_mappings()
 	add_assignment_index()
 	frappe.db.commit()  # persist seeded defaults, also run from restore_defaults  # nosemgrep
+
+
+def apply_shl_branding():
+	if not frappe.db.exists("FCRM Settings", "FCRM Settings"):
+		return
+	settings = frappe.get_single("FCRM Settings")
+	settings.brand_name = "SHL Management System"
+	settings.brand_logo = "/assets/crm/images/shl-logo.png"
+	settings.favicon = "/assets/crm/images/shl-logo.png"
+	settings.save(ignore_permissions=True)
 
 
 def add_default_lead_statuses():

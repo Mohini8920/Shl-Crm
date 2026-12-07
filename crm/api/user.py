@@ -62,13 +62,13 @@ def add_existing_users(users: str | list, role: str = "Sales User"):
 	Add existing users to the CRM by assigning them a role (Sales User or Sales Manager).
 	:param users: List of user names to be added
 	"""
-	frappe.only_for(["System Manager", "Sales Manager"], True)
+	frappe.only_for(["System Manager", "SHL Super Admin", "Sales Manager", "SHL CRM Manager"], True)
 	is_system_manager = "System Manager" in frappe.get_roles()
 
 	if role == "System Manager" and not is_system_manager:
 		frappe.throw(_("Only System Managers can assign the System Manager role"), frappe.PermissionError)
 
-	if role == "Sales Manager" and not is_system_manager:
+	if role in {"Sales Manager", "SHL CRM Manager", "SHL Super Admin"} and not is_system_manager:
 		frappe.throw(_("Only System Managers can assign the Sales Manager role"), frappe.PermissionError)
 
 	users = frappe.parse_json(users)
@@ -85,10 +85,17 @@ def update_user_role(user: str, new_role: str):
 	:param new_role: The new role to assign (Sales Manager or Sales User)
 	"""
 
-	frappe.only_for(["System Manager", "Sales Manager"], True)
+	frappe.only_for(["System Manager", "SHL Super Admin", "Sales Manager", "SHL CRM Manager"], True)
 	is_system_manager = "System Manager" in frappe.get_roles()
 
-	if new_role not in ["System Manager", "Sales Manager", "Sales User"]:
+	if new_role not in [
+		"System Manager",
+		"Sales Manager",
+		"Sales User",
+		"SHL Super Admin",
+		"SHL CRM Manager",
+		"SHL CRM Executive",
+	]:
 		frappe.throw(_("Cannot assign this role"))
 
 	user_doc = frappe.get_doc("User", user)
@@ -103,7 +110,7 @@ def update_user_role(user: str, new_role: str):
 	if target_is_system_manager and not is_system_manager:
 		frappe.throw(_("Only System Managers can modify other System Managers"), frappe.PermissionError)
 
-	if new_role == "Sales Manager" and not is_system_manager:
+	if new_role in {"Sales Manager", "SHL CRM Manager", "SHL Super Admin"} and not is_system_manager:
 		frappe.throw(_("Only System Managers can assign the Sales Manager role"), frappe.PermissionError)
 
 	if new_role == "System Manager":
@@ -112,6 +119,15 @@ def update_user_role(user: str, new_role: str):
 	if new_role == "Sales Manager":
 		user_doc.append_roles("Sales Manager", "Sales User")
 		remove_roles(user_doc, "System Manager")
+	if new_role == "SHL Super Admin":
+		user_doc.append_roles("SHL Super Admin", "System Manager")
+		user_doc.set("block_modules", [])
+	if new_role == "SHL CRM Manager":
+		user_doc.append_roles("SHL CRM Manager", "Sales Manager", "Sales User")
+		remove_roles(user_doc, "System Manager", "SHL Super Admin")
+	if new_role == "SHL CRM Executive":
+		user_doc.append_roles("SHL CRM Executive", "Sales User")
+		remove_roles(user_doc, "System Manager", "SHL Super Admin", "Sales Manager")
 	if new_role == "Sales User":
 		node = frappe.db.get_value(
 			"CRM Sales Hierarchy", {"user": user}, ["name", "reports_to"], as_dict=True
@@ -135,7 +151,7 @@ def remove_crm_roles_from_user(user: str):
 	Remove a user means removing Sales User & Sales Manager roles from the user.
 	:param user: The name of the user to be removed
 	"""
-	frappe.only_for(["System Manager", "Sales Manager"], True)
+	frappe.only_for(["System Manager", "SHL Super Admin", "Sales Manager", "SHL CRM Manager"], True)
 
 	if user == frappe.session.user:
 		frappe.throw(_("You cannot remove yourself."), frappe.PermissionError)
@@ -154,6 +170,9 @@ def remove_crm_roles_from_user(user: str):
 		remove_roles(user_doc, "Sales User")
 	if "Sales Manager" in roles:
 		remove_roles(user_doc, "Sales Manager")
+	for role in ("SHL CRM Manager", "SHL CRM Executive", "SHL Super Admin"):
+		if role in roles:
+			remove_roles(user_doc, role)
 	if "System Manager" in roles and current_user_is_system_manager:
 		remove_roles(user_doc, "System Manager")
 		update_module_in_user(user_doc, "FCRM")

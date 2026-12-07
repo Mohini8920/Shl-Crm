@@ -8,7 +8,13 @@ from pypika.terms import EmptyCriterion
 
 from crm.permissions.org_hierarchy import permission_query_conditions, team_members_query
 
-SALES_ROLES = ("Sales User", "Sales Manager")
+SALES_ROLES = (
+	"Sales User",
+	"Sales Manager",
+	"SHL CRM Executive",
+	"SHL CRM Manager",
+	"SHL Super Admin",
+)
 
 
 class Mine:

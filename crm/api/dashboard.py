@@ -146,8 +146,8 @@ def get_dashboard(from_date: str | None = None, to_date: str | None = None, user
 		to_date = frappe.utils.get_last_day(to_date or frappe.utils.nowdate())
 
 	roles = frappe.get_roles(frappe.session.user)
-	is_sales_manager = "Sales Manager" in roles or "System Manager" in roles
-	is_sales_user = "Sales User" in roles and not is_sales_manager
+	is_sales_manager = bool({"Sales Manager", "SHL CRM Manager", "System Manager", "SHL Super Admin"} & set(roles))
+	is_sales_user = bool({"Sales User", "SHL CRM Executive"} & set(roles)) and not is_sales_manager
 
 	if is_sales_user:
 		user = frappe.session.user
@@ -283,8 +283,8 @@ def get_chart(
 		to_date = frappe.utils.get_last_day(to_date or frappe.utils.nowdate())
 
 	roles = frappe.get_roles(frappe.session.user)
-	is_sales_manager = "Sales Manager" in roles or "System Manager" in roles
-	is_sales_user = "Sales User" in roles and not is_sales_manager
+	is_sales_manager = bool({"Sales Manager", "SHL CRM Manager", "System Manager", "SHL Super Admin"} & set(roles))
+	is_sales_user = bool({"Sales User", "SHL CRM Executive"} & set(roles)) and not is_sales_manager
 
 	if is_sales_user:
 		user = frappe.session.user

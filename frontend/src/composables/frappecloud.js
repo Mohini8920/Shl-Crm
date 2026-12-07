@@ -20,9 +20,9 @@ export const confirmLoginToFrappeCloud = () => {
   const { $dialog } = globalStore()
 
   $dialog({
-    title: __('Login to Frappe Cloud?'),
+    title: __('Open the managed hosting dashboard?'),
     message: __(
-      'Are you sure you want to login to your Frappe Cloud dashboard?',
+      'Are you sure you want to open the managed hosting dashboard?',
     ),
     actions: [
       {

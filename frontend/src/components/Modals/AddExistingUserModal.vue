@@ -84,14 +84,20 @@ const description = computed(() => {
       'Can manage and invite new users, and create public & private views (reports).',
     'Sales User':
       'Can work with leads and deals and create private views (reports).',
+    'SHL CRM Executive':
+      'Can work with assigned CRM leads, deals and follow-ups.',
+    'SHL CRM Manager':
+      'Can manage CRM records, teams and assignments.',
+    'SHL Super Admin':
+      'Can manage all CRM and HR settings and users.',
   }[role.value]
 })
 
 const roleOptions = computed(() => {
   return [
-    { value: 'Sales User', label: __('Sales User') },
-    ...(isAdmin() ? [{ value: 'Sales Manager', label: __('Manager') }] : []),
-    ...(isAdmin() ? [{ value: 'System Manager', label: __('Admin') }] : []),
+    { value: 'SHL CRM Executive', label: __('CRM Executive') },
+    ...(isAdmin() ? [{ value: 'SHL CRM Manager', label: __('CRM Manager') }] : []),
+    ...(isAdmin() ? [{ value: 'SHL Super Admin', label: __('Super Admin') }] : []),
   ]
 })
 

@@ -238,7 +238,7 @@ def _check_manager(form_name: str | None = None, booking_editors: bool = False):
 	A booking page's own form can also be edited by whoever can edit that page
 	(`form_name`), and the builder's lookups are open to them (`booking_editors`)."""
 	roles = set(frappe.get_roles())
-	if roles & {"System Manager", "Sales Manager"}:
+	if roles & {"System Manager", "SHL Super Admin", "Sales Manager", "SHL CRM Manager"}:
 		return
 	if form_name:
 		from crm.fcrm.doctype.crm_booking_page.crm_booking_page import is_own_form
@@ -461,7 +461,7 @@ def save_form(name: str | None, form: dict | str) -> dict:
 	if isinstance(form, str):
 		form = json.loads(form or "{}")
 	if name and frappe.db.exists("CRM Booking Page", {"web_form": name}):
-		if not set(frappe.get_roles()) & {"System Manager", "Sales Manager"}:
+		if not set(frappe.get_roles()) & {"System Manager", "SHL Super Admin", "Sales Manager", "SHL CRM Manager"}:
 			form = _booking_form_edit(name, form)
 		_always_ask_email(form)
 	return _save_form(name, form)

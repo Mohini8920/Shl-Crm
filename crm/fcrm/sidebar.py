@@ -12,7 +12,7 @@ from frappe.permissions import get_doctypes_with_read
 
 from crm.fcrm.doctype.crm_view_settings.crm_view_settings import get_visibility_filters
 
-SIDEBAR = "Frappe CRM"
+SIDEBAR = "SHL CRM"
 SECTION = "Section Break"
 VIEW_SECTIONS = {"public_views": "Public Views", "pinned_views": "Pinned Views"}
 MAX_ROWS = 50

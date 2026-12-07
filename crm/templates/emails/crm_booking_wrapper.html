@@ -22,12 +22,12 @@
 					</div>
 					<div class="email-divider"></div>
 					<div class="email-footer">
-						{#- the business's brand from CRM Settings → Brand, else Frappe CRM -#}
+						{#- the business brand from CRM Settings → Brand -#}
 						{%- set crm_logo = frappe.db.get_single_value("FCRM Settings", "brand_logo") -%}
 						{%- set crm_name = frappe.db.get_single_value("FCRM Settings", "brand_name") -%}
 						<a href="{{ site_url or '/' }}">
-							<img class="email-brand-logo" src="{{ crm_logo or '/assets/crm/images/logo.png' }}" alt="{{ crm_name or 'Frappe CRM' }}" />
-							<span class="email-brand-name">&nbsp;{{ (crm_name or ('' if crm_logo else 'Frappe CRM'))|e }}</span>
+							<img class="email-brand-logo" src="{{ crm_logo or '/assets/crm/images/shl-logo.png' }}" alt="{{ crm_name or 'SHL Management System' }}" />
+							<span class="email-brand-name">&nbsp;{{ (crm_name or ('' if crm_logo else 'SHL Management System'))|e }}</span>
 						</a>
 					</div>
 				</div>

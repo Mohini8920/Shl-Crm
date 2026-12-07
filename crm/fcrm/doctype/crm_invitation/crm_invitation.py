@@ -22,7 +22,7 @@ class CRMInvitation(Document):
 		email_sent_at: DF.Datetime | None
 		invited_by: DF.Link | None
 		key: DF.Data | None
-		role: DF.Literal["", "Sales User", "Sales Manager", "System Manager"]
+		role: DF.Literal["", "Sales User", "Sales Manager", "System Manager", "SHL CRM Executive", "SHL CRM Manager", "SHL Super Admin"]
 		status: DF.Literal["", "Pending", "Accepted", "Expired"]
 	# end: auto-generated types
 
@@ -47,7 +47,7 @@ class CRMInvitation(Document):
 		if frappe.local.dev_server:
 			print(f"Invite link for {self.email}: {invite_link}")  # nosemgrep
 
-		title = "Frappe CRM"
+		title = "SHL Management System"
 		template = "crm_invitation"
 
 		frappe.sendmail(
@@ -61,7 +61,7 @@ class CRMInvitation(Document):
 
 	@frappe.whitelist()
 	def accept_invitation(self):
-		frappe.only_for(["System Manager", "Sales Manager"], True)
+		frappe.only_for(["System Manager", "SHL Super Admin", "Sales Manager", "SHL CRM Manager"], True)
 		if frappe.db.exists("User", self.email):
 			frappe.only_for("System Manager")
 		if self.accept():
@@ -77,6 +77,12 @@ class CRMInvitation(Document):
 			validate_no_role_profile(user)
 		add_flow_role_on_joining(user)
 		user.append_roles(self.role)
+		if self.role == "SHL Super Admin":
+			user.append_roles("System Manager")
+		elif self.role == "SHL CRM Manager":
+			user.append_roles("Sales Manager", "Sales User")
+		elif self.role == "SHL CRM Executive":
+			user.append_roles("Sales User")
 		if self.role == "System Manager":
 			user.append_roles("Sales Manager", "Sales User")
 		elif self.role == "Sales Manager":
@@ -124,7 +130,14 @@ class CRMInvitation(Document):
 
 
 def validate_can_invite(role: str):
-	if role not in ("System Manager", "Sales Manager", "Sales User"):
+	if role not in (
+		"System Manager",
+		"Sales Manager",
+		"Sales User",
+		"SHL Super Admin",
+		"SHL CRM Manager",
+		"SHL CRM Executive",
+	):
 		frappe.throw(_("Cannot invite for this role"), frappe.PermissionError)
 
 	if role != "Sales User" and "System Manager" not in frappe.get_roles():

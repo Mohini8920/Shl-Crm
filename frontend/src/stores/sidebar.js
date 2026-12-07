@@ -2,7 +2,7 @@ import { navigationItems } from '@/utils/navigation'
 import { frappeRequest } from 'frappe-ui'
 import { ref } from 'vue'
 
-/** The standard sidebar, for a site whose boot has none (before the migrate that adds the "Frappe CRM" Sidebar). */
+/** The standard sidebar, for a site whose boot has none (before the migrate that adds the "SHL CRM" Sidebar). */
 const STANDARD_ITEMS = [
   ...navigationItems.map((page) => ({
     key: page.key,

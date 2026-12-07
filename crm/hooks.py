@@ -1,14 +1,15 @@
 import frappe
 
 app_name = "crm"
-app_title = "Frappe CRM"
-app_publisher = "Frappe Technologies Pvt. Ltd."
-app_description = "Kick-ass Open Source CRM"
-app_email = "shariq@frappe.io"
+app_title = "SHL Management System"
+app_publisher = "Social House Learning"
+app_description = "SHL CRM and Human Resources Management"
+app_email = "admin@socialhouselearning.com"
 app_license = "AGPLv3"
-app_icon_url = "/assets/crm/images/logo.svg"
-app_icon_title = "CRM"
+app_icon_url = "/assets/crm/images/shl-logo.png"
+app_icon_title = "SHL CRM"
 app_icon_route = "/crm"
+app_logo_url = "/assets/crm/images/shl-logo.png"
 
 # Apps
 # ------------------
@@ -16,8 +17,8 @@ app_icon_route = "/crm"
 add_to_apps_screen = [
 	{
 		"name": "crm",
-		"logo": "/assets/crm/images/logo.svg",
-		"title": "CRM",
+		"logo": "/assets/crm/images/shl-logo.png",
+		"title": "SHL CRM",
 		"route": "/crm",
 		"has_permission": "crm.api.check_app_permission",
 	}
@@ -524,10 +525,10 @@ standard_dropdown_items = [
 	},
 	{
 		"name1": "login_to_fc",
-		"label": "Login to Frappe Cloud",
-		"type": "Route",
-		"route": "#",
+		"label": "",
+		"type": "Separator",
 		"is_standard": 1,
+		"parent_submenu": "",
 	},
 	{
 		"name1": "help",

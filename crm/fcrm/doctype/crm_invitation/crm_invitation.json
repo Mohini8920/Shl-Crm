@@ -28,7 +28,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Role",
-   "options": "\nSales User\nSales Manager\nSystem Manager",
+   "options": "\nSales User\nSales Manager\nSystem Manager\nSHL CRM Executive\nSHL CRM Manager\nSHL Super Admin",
    "reqd": 1,
    "set_only_once": 1
   },

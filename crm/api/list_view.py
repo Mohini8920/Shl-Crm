@@ -271,7 +271,7 @@ def set_quick_filters(doctype: str, fieldnames: list[str]) -> None:
 	doctype: the DocType.
 	fieldnames: the fields to show as quick filters, in order.
 	"""
-	frappe.only_for(("System Manager", "Sales Manager"))
+	frappe.only_for(("System Manager", "SHL Super Admin", "Sales Manager", "SHL CRM Manager"))
 	meta = frappe.get_meta(doctype)
 	for fieldname in fieldnames:
 		if fieldname != "name" and not meta.get_field(fieldname):

@@ -312,9 +312,9 @@ def public_brand() -> dict:
 	) or (None, None, None)
 	logo = public_file_url(logo)
 	return {
-		"logo": logo or "/assets/crm/images/logo.svg",
-		"name": name or ("" if logo else "Frappe CRM"),
-		"favicon": public_file_url(favicon) or logo or "/assets/crm/images/logo.svg",
+		"logo": logo or "/assets/crm/images/shl-logo.png",
+		"name": name or ("" if logo else "SHL Management System"),
+		"favicon": public_file_url(favicon) or logo or "/assets/crm/images/shl-logo.png",
 	}
 
 
@@ -1319,7 +1319,7 @@ def ics(page, booking, host_name, host_email, link, action="confirmed") -> str:
 		[
 			"BEGIN:VCALENDAR",
 			"VERSION:2.0",
-			"PRODID:-//Frappe CRM//Booking//EN",
+			"PRODID:-//SHL Management System//Booking//EN",
 			"METHOD:CANCEL" if action == "cancelled" else "METHOD:REQUEST",
 			"BEGIN:VEVENT",
 			f"UID:{booking.name}@{frappe.local.site}",

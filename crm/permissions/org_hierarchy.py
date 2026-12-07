@@ -22,13 +22,13 @@ def permission_query_conditions(user: str | None, doctype: str):
 		return ""
 
 	roles = frappe.get_roles(user)
-	if "System Manager" in roles:
+	if "System Manager" in roles or "SHL Super Admin" in roles:
 		return ""
 
 	in_tree = hierarchy_enabled() and _in_hierarchy(user)
 
 	# Sales Manager outside the tree retains the default ie sees everything
-	if "Sales Manager" in roles and not in_tree:
+	if ({"Sales Manager", "SHL CRM Manager"} & set(roles)) and not in_tree:
 		return ""
 
 	owner_field = _OWNER_FIELD[doctype]
@@ -78,14 +78,14 @@ def _has_permission(doc, ptype, user, doctype: str) -> bool | None:
 		return True
 
 	roles = frappe.get_roles(user)
-	if "System Manager" in roles:
+	if "System Manager" in roles or "SHL Super Admin" in roles:
 		return True
 
 	if ptype == "create" or not doc.name:
 		return True
 
 	in_tree = hierarchy_enabled() and _in_hierarchy(user)
-	if "Sales Manager" in roles and not in_tree:
+	if ({"Sales Manager", "SHL CRM Manager"} & set(roles)) and not in_tree:
 		return True
 
 	conditions = permission_query_conditions(user, doctype)
@@ -132,7 +132,7 @@ def call_log_query_conditions(user: str | None = None):
 		return ""
 
 	in_tree = hierarchy_enabled() and _in_hierarchy(user)
-	if "Sales Manager" in roles and not in_tree:
+	if ({"Sales Manager", "SHL CRM Manager"} & set(roles)) and not in_tree:
 		return ""
 
 	Call = frappe.qb.DocType("CRM Call Log")

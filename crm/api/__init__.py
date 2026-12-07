@@ -112,7 +112,18 @@ def check_app_permission():
 		return False
 
 	roles = frappe.get_roles()
-	if any(role in ["System Manager", "Sales User", "Sales Manager"] for role in roles):
+	if any(
+		role
+		in [
+			"System Manager",
+			"SHL Super Admin",
+			"SHL CRM Manager",
+			"SHL CRM Executive",
+			"Sales User",
+			"Sales Manager",
+		]
+		for role in roles
+	):
 		return True
 
 	return False
@@ -168,7 +179,17 @@ def invite_by_email(emails: str, role: str):
 		"CRM Invitation",
 		filters={
 			"email": ["in", email_list],
-			"role": ["in", ["System Manager", "Sales Manager", "Sales User"]],
+			"role": [
+				"in",
+				[
+					"System Manager",
+					"Sales Manager",
+					"Sales User",
+					"SHL Super Admin",
+					"SHL CRM Manager",
+					"SHL CRM Executive",
+				],
+			],
 		},
 		pluck="email",
 	)

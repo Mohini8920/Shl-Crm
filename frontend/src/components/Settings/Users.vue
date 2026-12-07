@@ -98,6 +98,9 @@
             { label: __('Admin'), value: 'System Manager' },
             { label: __('Manager'), value: 'Sales Manager' },
             { label: __('Sales User'), value: 'Sales User' },
+            { label: __('Super Admin'), value: 'SHL Super Admin' },
+            { label: __('CRM Manager'), value: 'SHL CRM Manager' },
+            { label: __('CRM Executive'), value: 'SHL CRM Executive' },
           ]"
         />
       </div>
@@ -249,6 +252,9 @@ const roleMap = {
   'System Manager': __('Admin'),
   'Sales Manager': __('Manager'),
   'Sales User': __('Sales User'),
+  'SHL Super Admin': __('Super Admin'),
+  'SHL CRM Manager': __('CRM Manager'),
+  'SHL CRM Executive': __('CRM Executive'),
 }
 
 const usersList = computed(() => {
@@ -287,6 +293,26 @@ function getMoreOptions(user) {
 
 function getDropdownOptions(user) {
   let options = [
+    {
+      label: __('Super Admin'),
+      icon: 'lucide-shield',
+      selected: user.role === 'SHL Super Admin',
+      onClick: () => updateRole(user, 'SHL Super Admin'),
+      condition: () => isAdmin(),
+    },
+    {
+      label: __('CRM Manager'),
+      icon: 'lucide-briefcase',
+      selected: user.role === 'SHL CRM Manager',
+      onClick: () => updateRole(user, 'SHL CRM Manager'),
+      condition: () => isAdmin(),
+    },
+    {
+      label: __('CRM Executive'),
+      icon: 'lucide-user-check',
+      selected: user.role === 'SHL CRM Executive',
+      onClick: () => updateRole(user, 'SHL CRM Executive'),
+    },
     {
       label: __('Admin'),
       icon: 'lucide-shield',

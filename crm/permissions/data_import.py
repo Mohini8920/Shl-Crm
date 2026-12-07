@@ -5,7 +5,7 @@ import frappe
 
 CRM_IMPORT_DOCTYPES = ("CRM Lead", "CRM Deal", "CRM Organization", "CRM Task", "CRM Call Log")
 IMPORT_DOCTYPES = (*CRM_IMPORT_DOCTYPES, "Contact")
-SALES_ROLES = ("Sales Manager", "Sales User")
+SALES_ROLES = ("Sales Manager", "Sales User", "SHL CRM Manager", "SHL CRM Executive", "SHL Super Admin")
 
 
 def get_permission_query_conditions(user: str | None = None) -> str:

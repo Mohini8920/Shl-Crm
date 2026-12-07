@@ -1,7 +1,14 @@
 import frappe
 from frappe import _
 
-CRM_ALLOWED_ROLES = ["System Manager", "Sales Manager", "Sales User"]
+CRM_ALLOWED_ROLES = [
+	"System Manager",
+	"SHL Super Admin",
+	"SHL CRM Manager",
+	"SHL CRM Executive",
+	"Sales Manager",
+	"Sales User",
+]
 
 
 def get_session_role_flags():
@@ -11,11 +18,13 @@ def get_session_role_flags():
 		frappe.throw(_("You are not permitted to access CRM resources."), frappe.PermissionError)
 
 	return {
-		"is_system_manager": "System Manager" in roles,
-		"is_sales_manager": "Sales Manager" in roles and "System Manager" not in roles,
-		"is_sales_user": "Sales User" in roles
-		and "Sales Manager" not in roles
-		and "System Manager" not in roles,
+		"is_system_manager": bool({"System Manager", "SHL Super Admin"} & roles),
+		"is_sales_manager": bool({"Sales Manager", "SHL CRM Manager"} & roles)
+		and "System Manager" not in roles
+		and "SHL Super Admin" not in roles,
+		"is_sales_user": bool({"Sales User", "SHL CRM Executive"} & roles)
+		and not bool({"Sales Manager", "SHL CRM Manager"} & roles)
+		and not bool({"System Manager", "SHL Super Admin"} & roles),
 	}
 
 
@@ -101,7 +110,15 @@ def get_users(include_all: bool = False):
 	# than serializing an IN list and gives identical results.
 	telephony_agents = set(frappe.get_all("CRM Telephony Agent", pluck="user"))
 
-	role_priority = ("System Manager", "Sales Manager", "Sales User", "Guest")
+	role_priority = (
+		"System Manager",
+		"SHL Super Admin",
+		"SHL CRM Manager",
+		"SHL CRM Executive",
+		"Sales Manager",
+		"Sales User",
+		"Guest",
+	)
 	crm_users = []
 
 	for user in users:

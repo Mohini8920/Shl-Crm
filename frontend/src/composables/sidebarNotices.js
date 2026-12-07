@@ -113,7 +113,7 @@ function signupNotice(capture) {
     key: 'signup',
     theme: 'gray',
     title: __('Loved the demo?'),
-    description: __('Try Frappe CRM for free with a 14-day trial.'),
+    description: __('Try SHL CRM with a managed 14-day trial.'),
     dismissible: false,
     action: {
       label: __('Sign up now'),

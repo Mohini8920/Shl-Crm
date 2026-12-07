@@ -44,7 +44,7 @@ export const hasOwnChanges = computed(() =>
 export const current = computed(() => Rows.find(editor.rows, editor.selected))
 
 export async function openEditor() {
-  // The roles the shipped "Frappe CRM" Sidebar names as its editors.
+  // The roles the shipped "SHL CRM" Sidebar names as its editors.
   const canEditSite = usersStore().isManager()
   Object.assign(editor, { open: true, showHidden: false, canEditSite })
   await load('user')

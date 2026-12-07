@@ -11,7 +11,7 @@ from crm.fcrm import sidebar
 def get_sidebar() -> list[dict]:
 	"""Return the CRM sidebar rows the current user sees, in the order they draw.
 
-	The rows are the shipped "Frappe CRM" sidebar, then the site's layer, then the user's own.
+	The rows are the shipped "SHL CRM" sidebar, then the site's layer, then the user's own.
 	Hidden rows, the rows of a hidden section, DocTypes the user cannot read and saved views the
 	user cannot open are left out.
 	Each row has key, type ("CRM Page", "View Section", "Section Break", "Link" or "View"), label,
@@ -72,4 +72,4 @@ def search_sidebar_doctypes(txt: str = "") -> list[str]:
 
 def check_crm_user():
 	if not check_app_permission():
-		frappe.throw(_("You do not have permission to access Frappe CRM"), frappe.PermissionError)
+		frappe.throw(_("You do not have permission to access SHL CRM"), frappe.PermissionError)

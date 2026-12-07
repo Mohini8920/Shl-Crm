@@ -57,11 +57,11 @@ const { completeStep } = useCrmOnboarding()
 const { capture } = useTelemetry()
 
 const roleOptions = computed(() => [
-  { value: 'Sales User', label: __('Sales User') },
+  { value: 'SHL CRM Executive', label: __('CRM Executive') },
   ...(isAdmin()
     ? [
-        { value: 'Sales Manager', label: __('Manager') },
-        { value: 'System Manager', label: __('Admin') },
+        { value: 'SHL CRM Manager', label: __('CRM Manager') },
+        { value: 'SHL Super Admin', label: __('Super Admin') },
       ]
     : []),
 ])
